@@ -1,0 +1,252 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #020305;
+  --fg-muted: rgba(212, 218, 214, 0.54);
+  --fg-soft: rgba(226, 232, 228, 0.78);
+  --fg-bright: #f2f6f3;
+  --hairline: rgba(212, 218, 214, 0.16);
+  --focus-ring: rgba(216, 240, 198, 0.78);
+  --mono: "JetBrains Mono", "Cascadia Code", "SF Mono", "Fira Code", Consolas, ui-monospace, monospace;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg-soft);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100dvw;
+  height: 100dvh;
+  background: var(--bg);
+}
+
+#ascii-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+#ascii-canvas:active {
+  cursor: grabbing;
+}
+
+#ascii-canvas:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--focus-ring);
+}
+
+.fallback-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  text-align: center;
+}
+
+.fallback-message[hidden] {
+  display: none;
+}
+
+/* Corner header */
+.corner-note {
+  position: fixed;
+  top: 1.1rem;
+  left: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  pointer-events: none;
+  opacity: 0.82;
+  transition: opacity 0.6s ease;
+}
+
+.stage.idle-chrome .corner-note {
+  opacity: 0.24;
+}
+
+.corner-note .title-mark {
+  color: var(--fg-soft);
+  letter-spacing: 0.12em;
+}
+
+.corner-note .author-mark {
+  color: var(--fg-muted);
+}
+
+.corner-note .sep {
+  opacity: 0.4;
+}
+
+/* Bottom control strip */
+.hud-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.32rem 0.78rem;
+  border-top: 1px solid var(--hairline);
+  background: rgba(2, 3, 5, 0.56);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+  max-width: calc(100dvw - 1.2rem);
+  opacity: 0.84;
+  transition: opacity 0.45s ease, transform 0.35s ease;
+}
+
+.stage.idle-chrome .hud-bar:not(:hover):not(:focus-within) {
+  opacity: 0.36;
+}
+
+.stage.ui-hidden .hud-bar,
+.stage.ui-hidden .corner-note {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.hud-sep {
+  color: var(--hairline);
+  pointer-events: none;
+}
+
+.hud-label {
+  color: var(--fg-muted);
+}
+
+.hud-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0.18rem 0.25rem;
+  font: inherit;
+  color: var(--fg-soft);
+  cursor: pointer;
+  letter-spacing: inherit;
+  transition: color 0.15s ease;
+}
+
+.hud-btn:hover {
+  color: var(--fg-bright);
+}
+
+.hud-btn:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+  color: var(--fg-bright);
+}
+
+.hud-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.hud-scrubber input[type="range"] {
+  appearance: none;
+  width: 78px;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hud-scrubber input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(212, 218, 214, 0.28);
+}
+
+.hud-scrubber input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 1px;
+  background: var(--fg-bright);
+}
+
+.hud-scrubber input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: rgba(212, 218, 214, 0.28);
+}
+
+.hud-scrubber input[type="range"]::-moz-range-thumb {
+  width: 7px;
+  height: 7px;
+  border: none;
+  border-radius: 1px;
+  background: var(--fg-bright);
+}
+
+.hud-scrubber input[type="range"]:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.hud-readout {
+  min-width: 2.6em;
+  text-align: right;
+  color: var(--fg-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .corner-note .hint-text,
+  .corner-note .hint-sep {
+    display: none;
+  }
+
+  .hud-sep {
+    display: none;
+  }
+
+  .hud-bar {
+    bottom: 0.55rem;
+    flex-wrap: wrap;
+    white-space: normal;
+    gap: 0.3rem 0.6rem;
+    padding: 0.32rem 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner-note,
+  .hud-bar {
+    transition: opacity 0.15s linear;
+  }
+}

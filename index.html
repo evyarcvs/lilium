@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Real-time WebGL2 procedural 3D Lilium bouquet rendered through an edge-aware GPU ASCII shader pipeline.">
+  <meta name="author" content="ryo-builds">
+  <title>Lilium — 3D ASCII Bouquet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <canvas
+      id="ascii-canvas"
+      role="img"
+      aria-label="Interactive 3D ASCII art bouquet of blooming lilies. Drag to orbit in 3D, scroll to zoom, press Space to pause or play, and R to replay bloom."
+      tabindex="0"
+    ></canvas>
+
+    <div class="fallback-message" id="fallback-message" hidden>
+      <p>WebGL2 is required to render the 3D ASCII lily bouquet.</p>
+    </div>
+
+    <header class="corner-note">
+      <span class="title-mark">lilium</span>
+      <span class="sep" aria-hidden="true">//</span>
+      <span class="author-mark">ryo-builds</span>
+      <span class="sep hint-sep" aria-hidden="true">//</span>
+      <span class="hint-text">drag orbit · scroll zoom · h hide ui</span>
+    </header>
+
+    <nav class="hud-bar" aria-label="Bouquet controls">
+      <div class="hud-group">
+        <button type="button" class="hud-btn" id="btn-replay" title="Replay growth and bloom (R)">replay</button>
+        <button type="button" class="hud-btn" id="btn-pause" title="Pause or resume animation (Space)">pause</button>
+      </div>
+
+      <span class="hud-sep" aria-hidden="true">|</span>
+
+      <label class="hud-scrubber" for="bloom-range">
+        <span class="hud-label">bloom</span>
+        <input
+          type="range"
+          id="bloom-range"
+          min="0"
+          max="1000"
+          value="0"
+          aria-label="Bloom progression"
+        >
+        <span class="hud-readout" id="bloom-readout">0%</span>
+      </label>
+
+      <span class="hud-sep" aria-hidden="true">|</span>
+
+      <div class="hud-group">
+        <button type="button" class="hud-btn" id="btn-palette" title="Cycle cultivar palette (1–4)">
+          <span class="hud-label">cultivar:</span> <span id="palette-value">heirloom</span>
+        </button>
+        <button type="button" class="hud-btn" id="btn-density" title="Cycle ASCII character density (G)">
+          <span class="hud-label">grid:</span> <span id="density-value">fine</span>
+        </button>
+        <button type="button" class="hud-btn" id="btn-mode" title="Switch render mode (V)">
+          <span class="hud-label">view:</span> <span id="mode-value">ascii</span>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <script defer src="botany.js"></script>
+  <script defer src="shaders.js"></script>
+  <script defer src="engine.js"></script>
+</body>
+</html>
