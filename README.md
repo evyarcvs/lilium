@@ -2,7 +2,7 @@
 
 **Procedural 3D botanical sculpture rendered through a real-time WebGL2 GPU ASCII pipeline.**
 
-Built by [ryo-builds](https://github.com/ryo-builds) · **Live Demo:** [ryo-builds.github.io/lilium](https://ryo-builds.github.io/lilium/)
+Built by [evyarcvs](https://github.com/evyarcvs) · **Live Demo:** [evyarcvs.github.io/lilium](https://evyarcvs.github.io/lilium/)
 
 ```text
                         . : + * % @ % * + : .
@@ -193,4 +193,4 @@ lilium/
 
 ## License
 
-Released under the [MIT License](./LICENSE). Created by [ryo-builds](https://github.com/ryo-builds).
+Released under the [MIT License](./LICENSE). Created by [evyarcvs](https://github.com/evyarcvs).
